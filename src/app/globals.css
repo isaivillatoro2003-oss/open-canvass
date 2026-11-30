@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+/* ───────────── Design tokens ─────────────
+   Navy + steel blue on cool white (palette A). Serious, institutional,
+   iPhone-like: translucent chrome, layered soft shadows, one accent.
+   "cream-*" names are kept for compatibility and now hold cool whites. */
+:root {
+  --navy-950: #050d1b;
+  --navy-900: #0b1f3a;
+  --navy-800: #122a4c;
+  --navy-700: #1b3a66;
+  --navy-500: #3d5f94;
+  --steel-600: #2259c4;
+  --steel-500: #2f6fdb;
+  --steel-300: #8fb4f5;
+  --steel-100: #e7effd;
+  --cream-50: #ffffff;
+  --cream-100: #f4f6f9;
+  --cream-200: #dfe6f0;
+  --cream-300: #c3cedd;
+
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #eef1f5;
+  --fg: var(--navy-900);
+  --fg-muted: #55657d;
+  --fg-subtle: #8a97aa;
+  --line: rgb(11 31 58 / 0.07);
+  --line-strong: rgb(11 31 58 / 0.14);
+  --primary: var(--navy-900);
+  --primary-fg: #ffffff;
+  --accent: var(--steel-500);
+  --accent-fg: #ffffff;
+  --accent-soft: var(--steel-100);
+  --success: #1a8754;
+  --success-bg: #e2f4ea;
+  --warning: #a0620f;
+  --warning-bg: #fcefd9;
+  --danger: #c4362b;
+  --danger-bg: #fde8e6;
+  --info-bg: var(--steel-100);
+  --material: rgb(255 255 255 / 0.76);
+  --material-strong: rgb(255 255 255 / 0.82);
+  --material-dark: rgb(11 31 58 / 0.78);
+  --scrim: rgb(5 13 27 / 0.32);
+  --shadow-card: 0 0 0 1px rgb(11 31 58 / 0.07), 0 1px 2px rgb(11 31 58 / 0.04), 0 10px 28px -14px rgb(11 31 58 / 0.18);
+  --shadow-float: 0 0 0 0.5px rgb(11 31 58 / 0.06), 0 12px 40px -8px rgb(11 31 58 / 0.24), 0 2px 6px rgb(11 31 58 / 0.06);
+  --shadow-accent: 0 8px 20px -8px rgb(47 111 219 / 0.55);
+  --hero: radial-gradient(120% 90% at 85% 0%, #1d4f9e 0%, rgba(29 79 158 / 0) 55%), linear-gradient(160deg, #102a4f 0%, #0b1f3a 55%, #08172d 100%);
+
+  /* Motion — strong ease-out for UI; springs live in JS (motion) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --press: 100ms;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #050d1b;
+    --bg-elevated: #0e1b31;
+    --bg-sunken: #0a1528;
+    --fg: #eef2f8;
+    --fg-muted: #a3b0c4;
+    --fg-subtle: #6f7d94;
+    --line: rgb(238 242 248 / 0.08);
+    --line-strong: rgb(238 242 248 / 0.16);
+    --primary: #eef2f8;
+    --primary-fg: var(--navy-900);
+    --accent: #5b8def;
+    --accent-soft: rgb(91 141 239 / 0.16);
+    --success: #4cc38a;
+    --success-bg: rgb(76 195 138 / 0.14);
+    --warning: #e3a857;
+    --warning-bg: rgb(227 168 87 / 0.14);
+    --danger: #f07a6c;
+    --danger-bg: rgb(240 122 108 / 0.14);
+    --info-bg: rgb(91 141 239 / 0.16);
+    --material: rgb(8 18 34 / 0.68);
+    --material-strong: rgb(14 27 49 / 0.82);
+    --scrim: rgb(0 0 0 / 0.5);
+    --shadow-card: 0 0 0 0.5px rgb(238 242 248 / 0.06);
+    --shadow-float: 0 0 0 0.5px rgb(238 242 248 / 0.08), 0 16px 48px rgb(0 0 0 / 0.55);
+    --shadow-accent: 0 8px 20px -8px rgb(91 141 239 / 0.45);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-sunken: var(--bg-sunken);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info-bg: var(--info-bg);
+  --color-navy: var(--navy-900);
+  --color-cream: var(--cream-100);
+  --font-sans: system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-accent: var(--shadow-accent);
+  --ease-out: var(--ease-out);
+}
+
+/* ───────────── Mobile-native baseline ───────────── */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+input, textarea, select {
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
+}
+
+button, a, [role="button"], label {
+  touch-action: manipulation;
+}
+
+button, [role="button"], .no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Type scale — tracking tightens as size grows, leading loosens as it shrinks */
+.text-display { font-size: clamp(2rem, 7vw, 2.75rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; }
+.text-title   { font-size: 1.625rem; line-height: 1.12; letter-spacing: -0.022em; font-weight: 700; }
+.text-headline{ font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.012em; font-weight: 600; }
+.text-numeric { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.text-overline{ font-size: 0.75rem; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+
+/* Press feedback: on pointer-down, instant, never on release */
+.pressable {
+  transition: transform var(--press) var(--ease-out), background-color 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Translucent chrome — content scrolls underneath */
+.material {
+  background: var(--material);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(190%);
+}
+/* Glass on dark surfaces: a light-catching top edge, like iOS widgets */
+.glass-dark {
+  background: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.22), inset 0 0 0 0.5px rgb(255 255 255 / 0.08);
+}
+.hero { background: var(--hero); }
+.hero-paused { background: linear-gradient(160deg, #3a4a63 0%, #27354b 55%, #1d2a3d 100%); }
+.scrim-blur { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* Skeleton loading: calm shimmer instead of spinners */
+.skeleton { position: relative; overflow: hidden; background: var(--bg-sunken); }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: shimmer 1.4s var(--ease-in-out) infinite;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .skeleton::after { background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent); } }
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* Staggered entrance for groups of cards (subtle, 30 ms apart) */
+.stagger > * { animation: fade-up 360ms var(--ease-out) both; }
+.stagger > *:nth-child(2) { animation-delay: 30ms; }
+.stagger > *:nth-child(3) { animation-delay: 60ms; }
+.stagger > *:nth-child(4) { animation-delay: 90ms; }
+.stagger > *:nth-child(5) { animation-delay: 120ms; }
+.stagger > *:nth-child(n+6) { animation-delay: 150ms; }
+
+/* Live indicator: a soft expanding ring instead of a blinking dot */
+.live-ring { position: relative; }
+.live-ring::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 1.5px solid currentColor;
+  animation: ring 2s var(--ease-out) infinite; opacity: 0;
+}
+@keyframes ring { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(1.8); opacity: 0; } }
+
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pb-tabbar { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+
+.app-height { min-height: 100dvh; }
+
+/* Focus ring that is visible but calm */
+:focus-visible {
+  outline: 2px solid var(--navy-500);
+  outline-offset: 2px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: fade-up 280ms var(--ease-out) both; }
+
+/* Toasts drop from the top like the Dynamic Island */
+@keyframes toast-in { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 420ms cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .toast-in { animation: fade-in-only 200ms ease both; } }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger > * { animation: fade-in-only 200ms ease both; }
+  .skeleton::after, .live-ring::after { animation: none; }
+  .enter { animation: fade-in-only 200ms ease both; }
+  .live-dot { animation: none; }
+  .pressable:active:not(:disabled) { transform: none; opacity: 0.7; }
+}
+@keyframes fade-in-only { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-transparency: reduce) {
+  .material, .glass-dark { background: var(--bg-elevated); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --line: rgb(11 31 58 / 0.35); --fg-muted: #34445c; }
+}
+
+/* Hide number spinners: we provide our own steppers */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* Launch splash: the logo pops in, the book arc draws itself, then the whole card lifts away */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  animation: splash-out 420ms cubic-bezier(0.4, 0, 0.2, 1) 1250ms forwards; }
+html.splash-seen .splash { display: none; }
+.splash-logo { border-radius: 20px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  animation: splash-pop 650ms cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+.splash-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: splash-draw 700ms cubic-bezier(0.65, 0, 0.35, 1) 300ms forwards; }
+.splash-word { opacity: 0; animation: splash-fade 400ms ease 200ms forwards; }
+.splash-tag { opacity: 0; animation: splash-rise 500ms cubic-bezier(0.23, 1, 0.32, 1) 550ms forwards; }
+@keyframes splash-pop { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }
+@keyframes splash-draw { to { stroke-dashoffset: 0; } }
+@keyframes splash-fade { to { opacity: 1; } }
+@keyframes splash-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes splash-out { to { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .splash { animation: splash-out 200ms ease 500ms forwards; }
+  .splash-logo, .splash-arc, .splash-word, .splash-tag { animation: none; opacity: 1; stroke-dashoffset: 0; }
+}
